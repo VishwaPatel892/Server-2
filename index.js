@@ -10,11 +10,17 @@ const users = [
 ];
 
 app.get("/", (req, res) => {
-  res.send("Express server ");
+  res.send("My name is Vishwa");
 });
 
-app.get("/user/test/:users_id", (req, res) => { //REQ-WHAT IS USER REQUESTED 
+
+app.get("/users/", (req, res) => { 
+  res.status(200).json(users);
+});
+
+app.get("/user/:test/:users_id", (req, res) => { //REQ-WHAT IS USER REQUESTED 
     console.log("this is req:", req.params.id);
+    console.log("this is req",req);
   res.status(200).json(users);
 });
 
